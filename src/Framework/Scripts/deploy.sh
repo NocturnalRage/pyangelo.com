@@ -24,3 +24,7 @@ npm run production
 
 # Copy the release to the live site without a moment where files are missing.
 bash "$GITDIR/src/Framework/Scripts/publish.sh" "$GITDIR" "$APPHOME"
+
+# After publishing, so a new job is never scheduled before its script is live.
+echo "Installing cron jobs"
+bash "$GITDIR/src/Framework/Scripts/install-crontab.sh" "$GITDIR/src/Framework/Cron/crontab.dat" "$APPHOME"
